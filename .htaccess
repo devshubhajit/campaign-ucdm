@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Laravel API
+    RewriteRule ^api(/.*)?$ public/index.php [L,QSA]
+
+    # Static frontend files from /public (assets, favicon, etc.)
+    RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+    RewriteRule ^(.+)$ public/$1 [L]
+
+    # React SPA — all other routes
+    RewriteRule ^ public/index.html [L]
+</IfModule>
